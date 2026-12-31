@@ -1,0 +1,37 @@
+# the ring menus, on dry land and with the story begun
+wait 200
+quick load
+wait 60
+put flag.0 1
+put thing.0 64
+put thing.0 65
+put thing.0 128
+put door 144
+wait 300
+press Y
+wait 12
+shot a0
+wait 12
+shot a1
+wait 12
+shot a2
+wait 60
+shot b-later
+press DOWN
+wait 50
+shot c3-DOWN
+press DOWN
+wait 50
+shot c4-DOWN
+press DOWN
+wait 50
+shot c5-DOWN
+press RIGHT
+wait 50
+shot c6-RIGHT
+press B
+wait 50
+shot c7-B
+press B
+wait 50
+shot c8-B

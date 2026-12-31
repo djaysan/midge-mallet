@@ -1,0 +1,105 @@
+# rooms with plain carpets, dark doorways and pits (0.2.1: they were hidden in black). From a save, for the colours that an earlier map leaves:
+# SAVE=som.sav PLAY=port/plays/rooms.txt ...; with RR_SIZE=896x784 the original picture, to compare by eye
+wait 300
+press START
+wait 60
+press A
+wait 60
+press B
+wait 60
+press B
+wait 200
+put flag.0 1
+put door 92
+wait 150
+shot d092
+put door 89
+wait 150
+shot d089
+put door 99
+wait 150
+shot d099
+put door 107
+wait 150
+shot d107
+put door 109
+wait 150
+shot d109
+put door 111
+wait 150
+shot d111
+put door 120
+wait 150
+shot d120
+put door 163
+wait 150
+shot d163
+put door 165
+wait 150
+shot d165
+put door 218
+wait 150
+shot d218
+put door 272
+wait 150
+shot d272
+put door 274
+wait 150
+shot d274
+put door 308
+wait 150
+shot d308
+put door 405
+wait 150
+shot d405
+put door 409
+wait 150
+shot d409
+put door 460
+wait 150
+shot d460
+put door 462
+wait 150
+shot d462
+put door 540
+wait 150
+shot d540
+put door 578
+wait 150
+shot d578
+put door 590
+wait 150
+shot d590
+put door 592
+wait 150
+shot d592
+put door 593
+wait 150
+shot d593
+put door 594
+wait 150
+shot d594
+put door 613
+wait 150
+shot d613
+put door 652
+wait 150
+shot d652
+put door 708
+wait 150
+shot d708
+put door 717
+wait 150
+shot d717
+put door 748
+wait 150
+shot d748
+put door 836
+wait 150
+shot d836
+put door 838
+wait 150
+shot d838
+put door 858
+wait 150
+shot d858

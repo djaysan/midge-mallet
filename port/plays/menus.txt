@@ -1,0 +1,24 @@
+# from the title to the first map that is played
+wait 300
+shot a-title
+press START
+wait 60
+shot b-after-start
+press A
+wait 60
+shot c-choice
+press A
+wait 60
+shot d
+press A
+wait 60
+shot e
+press START
+wait 60
+shot f
+press START
+wait 90
+shot g
+press A
+wait 200
+shot h

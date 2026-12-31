@@ -1,0 +1,14 @@
+# as boxes.txt, the answers alone
+wait 200
+quick load
+wait 60
+put flag.0 1
+put door 48
+wait 200
+again
+put event 0xD0
+wait 154
+shot k1
+press RIGHT
+wait 20
+shot k2

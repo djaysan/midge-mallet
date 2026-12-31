@@ -1,0 +1,193 @@
+diff --git a/native/som/src/engine/map_rooms.c b/native/som/src/engine/map_rooms.c
+index 11ef299..2c02012 100644
+--- a/native/som/src/engine/map_rooms.c
++++ b/native/som/src/engine/map_rooms.c
+@@ -191,6 +191,18 @@ static int look_at(int column, int row)
+     return first->same | (is_hidden_behind(first, second) ? BEHIND : second->same) << 8;
+ }
+ 
++/* A colour as the map's data has it. g.map_colours is all of it only on a map with moving colours: on another one, the rows behind the first
++   are still what an earlier map left there, or black, and a plain carpet was taken for nothing. */
++static u16 map_colour(int number)
++{
++    enum { ROW = 16, COLOUR_SET = 0x7F };
++    int row = number / ROW, place = number % ROW;
++
++    if (row == 0 || place == 0)
++        return g.map_colours[number];
++    return data.map_colour_sets[data.map_headers[g.map_number].colours & COLOUR_SET][row - 1][place - 1];
++}
++
+ /* The one colour along a side of a field, or MIXED. */
+ static int edge_at(int column, int row, Side side)
+ {
+@@ -692,7 +704,7 @@ static bool one_colour(int column, int row, u16 *colour)
+         if (edge_at(column, row, (Side)side) != edge)
+             return false;
+     }
+-    *colour = g.map_colours[edge & NUMBER ? edge & NUMBER : edge >> SECOND_SHIFT];
++    *colour = map_colour(edge & NUMBER ? edge & NUMBER : edge >> SECOND_SHIFT);
+     return true;
+ }
+ 
+@@ -1090,7 +1102,7 @@ static void find_sides(int look, int layers, KindSides *sides)
+             int first = dots[FIRST_LAYER][y][x], second = dots[SECOND_LAYER][y][x];
+             bool second_shown = second != 0 && (first == 0 || (words[SECOND_LAYER][quarter] & ~words[FIRST_LAYER][quarter] & IN_FRONT));
+ 
+-            sides->dots[side][i] = g.map_colours[second_shown ? second : first];
++            sides->dots[side][i] = map_colour(second_shown ? second : first);
+         }
+     }
+ }
+diff --git a/native/som/src/pause/panel.c b/native/som/src/pause/panel.c
+index 34a263a..12ca340 100644
+--- a/native/som/src/pause/panel.c
++++ b/native/som/src/pause/panel.c
+@@ -57,7 +57,7 @@ static const char *item_name(int item)
+     case ITEM_FULL_SCREEN:
+         return SAYS("FULL SCREEN", "フルスクリーン", "Plein écran", "Vollbild");
+     case ITEM_FILTER:
+-        return SAYS("FILTER", "フィルター", "Filtre", "Filter");
++        return SAYS("TEXT BOX", "ウィンドウ", "Fenêtre", "Textfenster");
+     case ITEM_CONTROLS:
+         return SAYS("CONTROLS", "ボタン", "Commandes", "Steuerung");
+     case ITEM_HOST:
+@@ -82,7 +82,12 @@ static const char *item_now(int item, const PanelLook *look)
+     case ITEM_FULL_SCREEN:
+         return on_or_off(look->full_screen);
+     case ITEM_FILTER:
+-        return look->cathode_ray ? SAYS("CATHODE RAY", "ブラウンかん", "Cathodique", "Bildröhre") : on_or_off(false);
++        switch (look->text_box) {
++        case 0: return SAYS("NIGHT", "NIGHT", "Nuit", "Nacht");
++        case 1: return SAYS("MANA", "MANA", "Mana", "Mana");
++        case 2: return SAYS("GLASS", "GLASS", "Verre", "Glas");
++        default: return SAYS("ORIGINAL", "ORIGINAL", "Original", "Original");
++        }
+     case ITEM_HOST:
+         if (look->asked_again == item)
+             return look->guests ? SAYS("KICK ALL?", "本当に?", "Exclure ?", "Alle weg?") : SAYS("SURE?", "本当に?", "Sûr ?", "Sicher?");
+diff --git a/native/som/src/pause/panel.h b/native/som/src/pause/panel.h
+index 6c7fd6c..e139540 100644
+--- a/native/som/src/pause/panel.h
++++ b/native/som/src/pause/panel.h
+@@ -34,7 +34,7 @@ typedef struct PanelLook {
+     int awaiting;                       /* the control that waits for its key or button, or -1 */
+     int asked_again;                    /* what wants to be chosen a second time, or -1: a way out, or the end of hosting */
+     bool full_screen;
+-    bool cathode_ray;
++    int text_box;
+     bool hosting;
+     bool guests;                        /* somebody is there who would be put out */
+     Language language;
+diff --git a/native/som/src/pause/pause.c b/native/som/src/pause/pause.c
+index 1c78944..ce6f7d2 100644
+--- a/native/som/src/pause/pause.c
++++ b/native/som/src/pause/pause.c
+@@ -422,7 +422,7 @@ static PauseSays choose(int item)
+         full_screen_set(!full_screen_on());
+         break;
+     case ITEM_FILTER:
+-        cathode_ray_set(!cathode_ray_on());
++        text_box_set((text_box_now() + 1) % TEXT_BOX_STYLES);
+         break;
+     case ITEM_HOST:
+         if (session_state() == SESSION_HOSTS && !chosen_twice(item))
+@@ -621,7 +621,7 @@ static void look_at_panel(PanelLook *look)
+     look->awaiting = menu.awaiting;
+     look->asked_again = menu.asked_again;
+     look->full_screen = full_screen_on();
+-    look->cathode_ray = cathode_ray_on();
++    look->text_box = text_box_now();
+     look->hosting = session_state() == SESSION_HOSTS;
+     look->guests = session_guests() > 0;
+     look->language = language;
+diff --git a/native/som/src/system/print.c b/native/som/src/system/print.c
+index 954eeb6..6cc9515 100644
+--- a/native/som/src/system/print.c
++++ b/native/som/src/system/print.c
+@@ -46,6 +46,17 @@ u32 program_print(void)
+     return 0;
+ }
+ 
++#elif defined(__SWITCH__)
++
++/* libnx's linker script */
++extern const u8 __code_start[] __attribute__((visibility("hidden")));
++extern const u8 __rodata_start[] __attribute__((visibility("hidden")));
++
++u32 program_print(void)
++{
++    return print_of(__code_start, (size_t)(__rodata_start - __code_start));
++}
++
+ #else
+ 
+ #include <link.h>
+diff --git a/native/som/src/system/settings.c b/native/som/src/system/settings.c
+index 1373da1..4681611 100644
+--- a/native/som/src/system/settings.c
++++ b/native/som/src/system/settings.c
+@@ -12,7 +12,7 @@ enum { FORM = 1, HEAD = 2, OLD_SIZE = HEAD + BUTTONS + PLAYERS * BUTTONS * 2, LA
+ static const char FILE_NAME[] = "options";
+ 
+ static bool full_screen = true;
+-static bool cathode_ray;
++static int text_box;
+ 
+ void settings_save(void)
+ {
+@@ -29,7 +29,7 @@ void settings_save(void)
+         }
+     }
+     file[LANGUAGE_AT] = (u8)language_wanted();
+-    file[FILTER_AT] = cathode_ray;
++    file[FILTER_AT] = (u8)text_box;
+     nshvc_save_write(FILE_NAME, file, sizeof file);
+ }
+ 
+@@ -51,11 +51,11 @@ static Language load(void)
+     }
+     if (bindings_take(&b))
+         full_screen = file[1] != 0;
+-    cathode_ray = size > FILTER_AT && file[FILTER_AT] == 1;
++    text_box = size > FILTER_AT && file[FILTER_AT] < TEXT_BOX_STYLES ? file[FILTER_AT] : 0;
+     return size > LANGUAGE_AT && file[LANGUAGE_AT] < LANGUAGES ? file[LANGUAGE_AT] : ENGLISH;
+ }
+ 
+-static void show_filter(void) { nshvc_display_filter(cathode_ray ? NSHVC_FILTER_CRT : NSHVC_FILTER_NONE); }
++static void show_filter(void) { nshvc_display_filter(text_box); }
+ 
+ void settings_open(void)
+ {
+@@ -85,11 +85,11 @@ void full_screen_update(void)
+     }
+ }
+ 
+-bool cathode_ray_on(void) { return cathode_ray; }
++int text_box_now(void) { return text_box; }
+ 
+-void cathode_ray_set(bool on)
++void text_box_set(int style)
+ {
+-    cathode_ray = on;
++    text_box = style;
+     show_filter();
+     settings_save();
+ }
+diff --git a/native/som/src/system/settings.h b/native/som/src/system/settings.h
+index df0e4dd..4b363d7 100644
+--- a/native/som/src/system/settings.h
++++ b/native/som/src/system/settings.h
+@@ -16,8 +16,9 @@ bool full_screen_on(void);
+ void full_screen_set(bool on);
+ void full_screen_update(void);          /* in every update */
+ 
+-/* The filter: the engine shows the picture as on a television with a tube. Off until the player chooses it. */
+-bool cathode_ray_on(void);
+-void cathode_ray_set(bool on);
++/* In the place of the filter on the Switch: how the text boxes look (port/rr_gl.c, BOX_NIGHT ...). */
++enum { TEXT_BOX_STYLES = 4 };
++int text_box_now(void);
++void text_box_set(int style);
+ 
+ #endif

@@ -1,0 +1,39 @@
+# the rings, the menus, magic, the flight on the dragon
+wait 200
+quick load
+wait 60
+show event
+show map
+press Y
+wait 60
+shot 00-ring
+press UP
+wait 40
+shot 01-ring-up
+press RIGHT
+wait 40
+shot 02-ring-right
+press B
+wait 90
+shot 03-chosen
+press A
+wait 60
+press A
+wait 60
+shot 04-closed
+put cast.0 0x3010
+wait 50
+shot 05-magic
+wait 60
+shot 06-magic
+wait 100
+put world 60060
+put leave 0x80
+wait 240
+shot 07-flight
+hold LEFT 50
+shot 08-flight-turned
+hold B 60
+shot 09-flight-on
+hold RIGHT 120
+shot 10-flight

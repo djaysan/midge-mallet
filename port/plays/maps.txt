@@ -1,0 +1,52 @@
+# doors all over the world, and a quick save there and back
+wait 200
+quick load
+wait 60
+show event
+show map
+put flag.0 1
+quick save here
+wait 2
+shot 00-saved
+hold RIGHT 60
+hold DOWN 60
+shot 01-walked
+quick load
+wait 2
+shot 02-loaded
+put door 16
+wait 200
+shot 03-door-16
+put door 48
+wait 200
+shot 04-door-48
+put door 80
+wait 200
+shot 05-door-80
+put door 112
+wait 200
+shot 06-door-112
+put door 144
+wait 200
+shot 07-door-144
+put door 176
+wait 200
+shot 08-door-176
+put door 208
+wait 200
+shot 09-door-208
+put door 240
+wait 200
+shot 10-door-240
+put door 272
+wait 200
+shot 11-door-272
+put door 304
+wait 200
+shot 12-door-304
+put door 336
+wait 200
+shot 13-door-336
+put door 368
+wait 200
+shot 14-door-368

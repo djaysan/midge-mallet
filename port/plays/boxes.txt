@@ -1,0 +1,26 @@
+# the cannon's man asks (one of the game's own events): the boxes opening, an answer marked, another, closing
+wait 200
+quick load
+wait 60
+put flag.0 1
+put door 48
+wait 200
+again
+put event 0xD0
+every 3
+wait 24
+every 0
+wait 130
+shot k1
+press RIGHT
+wait 20
+shot k2
+press B
+wait 130
+shot k3
+press B
+every 2
+wait 40
+every 0
+wait 40
+shot k4

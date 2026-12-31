@@ -1,0 +1,9 @@
+# the title's painting, as far as it opens
+wait 1900
+shot 1900
+wait 700
+shot 2600
+wait 700
+shot 3300
+wait 500
+shot 3800

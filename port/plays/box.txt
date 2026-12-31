@@ -1,0 +1,31 @@
+# a new game: the name, the opening, the first steps, a quick save and back
+wait 300
+press START
+wait 90
+press B
+wait 60
+press B
+wait 90
+press B
+wait 30
+press B
+wait 30
+wait 1
+press START
+wait 300
+repeat 40
+press B
+wait 40
+end
+show map
+show event
+repeat 40
+press B
+wait 40
+end
+shot box
+repeat 3
+press B
+wait 40
+end
+shot box2

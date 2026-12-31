@@ -1,0 +1,59 @@
+# the land in the story's opening: a line's colours, and a map seen from the air
+wait 300
+press START
+wait 90
+press B
+wait 60
+press B
+wait 90
+press B
+wait 30
+press B
+wait 30
+press START
+wait 300
+repeat 26
+press B
+wait 40
+end
+shot 1
+repeat 6
+press B
+wait 40
+end
+shot 2
+repeat 8
+press B
+wait 40
+end
+shot 3
+repeat 5
+press B
+wait 40
+end
+shot 4
+repeat 5
+press B
+wait 40
+end
+shot 5
+repeat 5
+press B
+wait 40
+end
+shot 6
+repeat 5
+press B
+wait 40
+end
+shot 7
+repeat 5
+press B
+wait 40
+end
+shot 8
+repeat 5
+press B
+wait 40
+end
+shot 9

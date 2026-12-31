@@ -1,0 +1,19 @@
+# the maps of the world, asked for in the flight: the globe, then the flat one, both in direct colours
+wait 200
+quick load
+wait 60
+put world 60060
+put leave 0x80
+wait 240
+press START
+wait 120
+shot 1-globe
+hold LEFT 40
+wait 20
+shot 2-globe-turned
+press R
+wait 120
+shot 3-flat
+hold DOWN 30
+wait 20
+shot 4-flat-moved

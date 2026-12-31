@@ -1,0 +1,12 @@
+# as boxes.txt, one style after the other (RR_BOX=9)
+wait 200
+quick load
+wait 60
+put flag.0 1
+put door 48
+wait 200
+again
+put event 0xD0
+wait 154
+every 4
+wait 34
