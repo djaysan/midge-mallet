@@ -40,7 +40,7 @@ index 11ef299..2c02012 100644
      }
  }
 diff --git a/native/som/src/pause/panel.c b/native/som/src/pause/panel.c
-index 34a263a..12ca340 100644
+index 34a263a..6bc47c5 100644
 --- a/native/som/src/pause/panel.c
 +++ b/native/som/src/pause/panel.c
 @@ -57,7 +57,7 @@ static const char *item_name(int item)
@@ -66,6 +66,19 @@ index 34a263a..12ca340 100644
      case ITEM_HOST:
          if (look->asked_again == item)
              return look->guests ? SAYS("KICK ALL?", "本当に?", "Exclure ?", "Alle weg?") : SAYS("SURE?", "本当に?", "Sûr ?", "Sicher?");
+@@ -341,6 +346,11 @@ void panel_draw(Canvas *c, const PanelLook *look)
+                                                                "Commandes", "Steuerung") : SAYS("PAUSED", "ポーズ", "Pause", "Pause"));
+     if (on_controls(look->items_there))
+         draw_controls(c, look);
+-    else
++    else {
++        const char *version = "V" PORT_VERSION;             /* the Switch port's: port/build-switch.sh */
++        const int right = page.x + page.w - 2 * WINDOW_CELL;
++
++        canvas_text(c, version, right - text_width(version), page.y + WINDOW_CELL, right, INK_BLUE);
+         draw_lists(c, look);
++    }
+ }
 diff --git a/native/som/src/pause/panel.h b/native/som/src/pause/panel.h
 index 6c7fd6c..e139540 100644
 --- a/native/som/src/pause/panel.h

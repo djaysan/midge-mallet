@@ -6,7 +6,7 @@
 # test-linux.sh builds the same sources for Linux through this script (--inside linux, in its own container).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-export APP_NAME='Midge Mallet' APP_ID=midge-mallet APP_VERSION=0.2.2
+export APP_NAME='Midge Mallet' APP_ID=midge-mallet APP_VERSION=0.2.3
 # update-address.txt in the game's folder goes before this one
 export APP_UPDATES=https://github.com/djaysan/midge-mallet/releases/latest/download
 export APP_AUTHOR='djaysan (port), Jeffrey Wilbur (game)' APP_CREDIT='SWITCH PORT BY DJAYSAN · NATIVE VERSION BY JEFFREY WILBUR'
@@ -97,6 +97,9 @@ $(patsubst %.c,$(OUT)/%.o,$(game)): CFLAGS += -Dmay_alias=
 ifneq ($(TARGET),reference)
 $(OUT)/$(GAME)/system/settings.o: CFLAGS += -Dnshvc_display_filter=text_box_style
 endif
+
+# the port menu shows the version (print.patch)
+$(OUT)/$(GAME)/pause/panel.o: CFLAGS += -DPORT_VERSION='"$(APP_VERSION)"'
 
 $(OUT)/%.o: %.c
 	@mkdir -p $(@D)

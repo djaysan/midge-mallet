@@ -67,7 +67,7 @@ Everything is in `/switch/midge-mallet/`: your saves in `save`, the game's data 
 
 About ten seconds into a game, it asks GitHub once whether there is a newer version. Nothing is downloaded until you press Update, what arrives is checked, and the version before it stays on the card as `midge-mallet.nro.old`. To turn the check off, put a text file named `update-address.txt` with the word `off` in that folder.
 
-A quick save may only open in the version that made it. Make a normal save before you update.
+The port menu shows which version you have. A quick save may only open in the version that made it. Make a normal save before you update.
 
 ## Build it yourself
 
